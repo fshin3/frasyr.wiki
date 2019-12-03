@@ -1,2 +1,3 @@
 # frasyrのgitの基礎的な使い方
+gitを通じてfrasyrの開発・改善に貢献する方法について記します。２０１９/１２/３現在、frasyrはichimomoの管理下にあります。パッケージとして配布されるのはgitのmaster branchです。
 
