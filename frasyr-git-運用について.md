@@ -7,8 +7,9 @@ gitでfrasyrの開発に加わる場合、全ブランチ情報を手元のPCに
 3. 自分のgitアカウントにichimomo/frasyrをForkしてから手元のPCにcloneする方法。
 
 ## ichimomo/frasyrリポジトリを直接ダウンロードする方法
-ここではichimomo/frasyrをダウンロードする方法を説明します。まず、開発はmasterブランチではなくdevブランチで行うので、githubサイトのブランチをdevに切り替えます。
-
+ここではichimomo/frasyrをダウンロードする方法を説明します。まず、開発はmasterブランチではなくdevブランチで行うので、githubサイトのブランチを[master](https://github.com/ichimomo/frasyr)から[dev](https://github.com/ichimomo/frasyr/tree/dev)に切り替えます（左上のBranch:xxxをクリックして切り替えてください）。
+ブランチがdevに切り替わっていることを確認したら右の「Clone or download」をクリックし、Download ZIPなどでファイルをダウンロードします。ZIPを解凍し、Rスクリプトを開いて開発を進めます。
+開発に区切りがついたら、改定したファイルをアップロードします。githubのウェブサイトを通じてアップロードできます。このときもブランチがdevになっているか、確認してください。ブランチがdevであると確認できたら「Upload files」を選び、編集したファイルを[ここ](https://github.com/ichimomo/frasyr/upload/dev)にドラッグ&ドロップします。このとき、どんな変更を行ったかを「Commit changes」に記述してください。
 
 ## ichimomo/frasyrを手元のPCにcloneする方法
 ここではichimomo/frasyrをcloneする方法を説明します。手元のPCにgitをインストールする必要があります。gitのインストール
