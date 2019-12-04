@@ -22,7 +22,7 @@ git clone https://github.com/ichimomo/frasyr.git
 
 git checkout dev
 
-このうえで手元のPCでのEditorを使い開発を行います。開発に区切りがついたら、改定したファイルをaddしてcommitします。さらにremoteリポジトリにpushする際に
+このうえで手元のPCでのEditorを使い開発を行います。開発に区切りがついたら、改定したファイルをaddしてcommitします。さらにichimomo/frasyrにpushする際に
 
 git push origin dev
 
