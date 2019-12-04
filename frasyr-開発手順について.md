@@ -22,7 +22,7 @@ git clone -b dev https://github.com/ichimomo/frasyr.git
 
 git push --set-upstream origin zzz
 
-とすると、ichimomo/frasyrにXXXブランチが作られ、ファイルが送られます。以下のログが表示されるかを確認します。
+とすると、ichimomo/frasyrにzzzブランチが作られ、ファイルが送られます。以下のログが表示されるかを確認します。
 
 To https://github.com/ichimomo/frasyr.git
 
@@ -38,7 +38,7 @@ githubサイトで「Compare & pull request」をクリックし、compare:zzz�
 ## ichimomo/frasyrをForkしてから手元のPCにcloneする方法
 ここではichimomo/frasyrを自分のgitアカウントにForkしてからcloneする方法について説明します（[概念](https://qiita.com/matsubox/items/09904e4c51e6bc267990)）。自分のgithubアカウントを所有していることが前提です。ichimomo/frasyrのgithubサイトの右上にあるForkをクリックします。すると、自分のgithubサイトにichimomo/frasyrがコピーされます。手元のPCにはForkされた自分のgithubをcloneしてファイルをコピーします。
 
-git clone https://github.com/ユーザーアカウント/frasyr.git
+git clone https://github.com/【ユーザーアカウント】/frasyr.git
 
 このままではcloneしたのは自分のアカウントにあるmasterブランチになっています。まずdevブランチを作成します。
 
@@ -54,20 +54,16 @@ git checkout dev
 
 git merge --ff upstream/dev
 
-このうえで手元のPCでのエディター(Rstudio含)を使い開発を行います。開発に区切りがついたら、改定したファイルをaddしてcommitします。さらにichimomo/frasyrにpushする際に
+このうえで手元のPCでのエディター(Rstudio含)を使い開発を行います。開発に区切りがついたら、改定したファイルをaddしてcommitします。さらに【ユーザーアカウント】/frasyrにpushする際に
 
-git push --set-upstream origin zzz
+git push origin dev
 
-とすると、ichimomo/frasyrにXXXブランチが作られ、ファイルが送られます。以下のログが表示されるかを確認します。
+とすると、【ユーザーアカウント】/frasyrにdevブランチが作られ、ファイルが送られます。以下のログが表示されるかを確認します。
 
-To https://github.com/ichimomo/frasyr.git
+To https://github.com/【ユーザーアカウント】/frasyr.git
 
-　　 xxxxxx..xxxxxy              zzz -> zzz
+　　 xxxxxx..xxxxxy              dev -> dev
 
-「--set-upstream」のオプションは初回のみです。zzzブランチで開発をすれば、
+zzzブランチで開発をすれば、上記の通りです。
 
-git push origin
-
-だけでzzzブランチへの変更が送られます。
-githubサイトで「Compare & pull request」をクリックし、compare:zzzからbase:devに対してpull requestを出します。
-
+自分のユーザアカウントのgithubサイトからPull requestをichimomo/frasyrに出します。ただし、デフォルトではichimomo/frasyrのmasterブランチにプルリクしてしまうので、request先にdevブランチを指定してください。
