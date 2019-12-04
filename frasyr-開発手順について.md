@@ -22,12 +22,17 @@ git clone -b dev https://github.com/ichimomo/frasyr.git
 
 git push --set-upstream origin XXX
 
-とすると、ichimomo/frasyrにXXXブランチが作られ、ファイルが送られます。以下のログが表示されるかを確認します。
+とすると、ichimomo/frasyrにXXXブランチが作られ、ファイルが送られます。「--set-upstream」のオプションは初回のみです。以下のログが表示されるかを確認します。
 
 To https://github.com/ichimomo/frasyr.git
 
 　　 xxxxxx..xxxxxy              XXX -> XXX
 
+XXXブランチで開発をすれば、
+
+git push origin
+
+だけでXXXブランチへの変更が送られます。
 githubサイトで「Compare & pull request」をクリックし、compare:XXXからbase:devに対してpull requestを出します。
 
 ## ichimomo/frasyrをForkしてから手元のPCにcloneする方法
