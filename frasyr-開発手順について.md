@@ -16,15 +16,9 @@ gitでfrasyrの開発に加わる場合、全ブランチ情報を手元のPCに
 ## ichimomo/frasyrを手元のPCにcloneする方法
 ここではichimomo/frasyrをcloneする方法を説明します。手元のPCにgitをインストールする必要があります。gitのインストールを先に行います。gitをインストールの上、GUIで操作することを仮定します。[このページ](https://www.sejuku.net/blog/71436)にあるように、gitのリポジトリを配置するディレクトリに移動しichimomo/frasyrのgithubサイトから
 
-git clone https://github.com/ichimomo/frasyr.git
+git clone -b dev https://github.com/ichimomo/frasyr.git
 
-を行い、ファイルを手元のPCに持ってきます。この時、ブランチはmasterになっているかと思いますので、開発ブランチのdevを作成して切り替えます。
-
-git branch dev
-
-git checkout dev
-
-このうえで手元のPCでのエディター(Rstudio含)を使い開発を行います。開発に区切りがついたら、改定したファイルをaddしてcommitします。さらにichimomo/frasyrにpushする際に
+を行い、devブランチのファイルを手元のPCに持ってきます。ブランチを作成します。このうえで手元のPCでのエディター(Rstudio含)を使い開発を行います。開発に区切りがついたら、改定したファイルをaddしてcommitします。さらにichimomo/frasyrにpushする際に
 
 git push origin dev
 
