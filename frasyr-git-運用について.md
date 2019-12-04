@@ -18,17 +18,23 @@ gitでfrasyrの開発に加わる場合、全ブランチ情報を手元のPCに
 
 git clone https://github.com/ichimomo/frasyr.git
 
-を行い、ファイルを手元のPCに持ってきます。この時、ブランチはmasterになっているかと思いますので、開発ブランチに切り替えます。
+を行い、ファイルを手元のPCに持ってきます。この時、ブランチはmasterになっているかと思いますので、開発ブランチのdevを作成して切り替えます。
+
+git branch dev
 
 git checkout dev
 
-このうえで手元のPCでのEditorを使い開発を行います。開発に区切りがついたら、改定したファイルをaddしてcommitします。さらにichimomo/frasyrにpushする際に
+このうえで手元のPCでのエディター(Rstudio含)を使い開発を行います。開発に区切りがついたら、改定したファイルをaddしてcommitします。さらにichimomo/frasyrにpushする際に
 
 git push origin dev
 
-とすると、ichimomo/frasyrのdevブランチへ改定が渡されます。以下のログが出ればOKです。
+とすると、ichimomo/frasyrのdevブランチへ改定が渡されます。以下のログが表示されるかを確認します。
 
 To https://github.com/ichimomo/frasyr.git
- xxxxxx..xxxxxy              dev -> dev
+
+　　 xxxxxx..xxxxxy              dev -> dev
+
+自分が改定作業をしているのがdevブランチであることを確認して作業をします。
 
 ## ichimomo/frasyrをForkしてから手元のPCにcloneする方法
+ここではichimomo/frasyrを自分のgitアカウントにForkしてからcloneする方法について説明します（[概念](https://qiita.com/matsubox/items/09904e4c51e6bc267990)）。自分のgithubアカウントを所有していることが前提です。ichimomo/frasyrのgithubサイトの右上にあるForkをクリックします。すると、自分のgithubサイトにichimomo/frasyrがコピーされます。
