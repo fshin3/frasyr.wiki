@@ -26,4 +26,9 @@ git checkout dev
 
 git push origin dev
 
-とすると、ichimomo/frasyrのdevブランチへ改定が渡されます。
+とすると、ichimomo/frasyrのdevブランチへ改定が渡されます。以下のログが出ればOKです。
+
+To https://github.com/ichimomo/frasyr.git
+ xxxxxx..xxxxxy              dev -> dev
+
+## ichimomo/frasyrをForkしてから手元のPCにcloneする方法
