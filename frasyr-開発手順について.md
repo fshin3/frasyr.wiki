@@ -18,22 +18,50 @@ gitでfrasyrの開発に加わる場合、全ブランチ情報を手元のPCに
 
 git clone -b dev https://github.com/ichimomo/frasyr.git
 
-を行い、devブランチのファイルを手元のPCに持ってきます。さらにブランチを作成します（zzzとします）。このうえで手元のPCでのエディター(Rstudio含)を使い開発を行います。開発に区切りがついたら、改定したファイルをaddしてcommitします。さらにichimomo/frasyrにpushする際に
+を行い、devブランチのファイルを手元のPCに持ってきます。（多くの場合、 -b devのオプションなしでmasterブランチを手元にコピーし、手元のマシンで新たなブランチを作成して開発者各々が開発をしますが、frasyrではmasterブランチは配布版を置いているので、開発の最前線はdevブランチになります。）さらにブランチを作成します（zzzとします）。
+
+git branch zzz
+
+作ったzzzブランチに移動します。
+
+git checkout zzz
+
+自分がどのブランチにいるのか確認してください。
+
+git branch
+* zzz
+  dev
+
+このうえで手元のPCでのエディター(Rstudio含)を使い開発を行います。開発に区切りがついたら、改定したファイル（たとえば、example.txt）をaddしてcommitします。
+
+git add example.txt
+
+git commit -m "example.txtファイルを作成しました。"
+
+さらにichimomo/frasyrにpushしてgithubサイトにアップロードしますが、その作業をする際に
 
 git push --set-upstream origin zzz
 
-とすると、ichimomo/frasyrにzzzブランチが作られ、ファイルが送られます。以下のログが表示されるかを確認します。
+とすると、ichimomo/frasyrにzzzブランチが作られ、ファイルが送られます。ichimomo/frasyrリポジトリはoriginという扱いになります。以下のログが表示されるかを確認します。
 
 To https://github.com/ichimomo/frasyr.git
 
 　　 xxxxxx..xxxxxy              zzz -> zzz
 
-「--set-upstream」のオプションは初回のみです。zzzブランチで開発をすれば、
+「--set-upstream」のオプションは初回のみです。2回目以降はichimomo/frasyrリポジトリに新たな変更がある場合、手元のファイルに統合する必要があります。そのためにfetchします。
+
+git fetch origin
+
+手元にデータを引っ張ってきたので、リモートにあった最新版の開発経過を取り込みます。
+
+git merge origin/dev
+
+この状態でコンフリクトなどがないか確認し、開発を進めます。zzzブランチで開発をすれば、すでにzzzブランチはichimomo/frasyrリポジトリに存在するので
 
 git push origin
 
 だけでzzzブランチへの変更が送られます。
-githubサイトで「Compare & pull request」をクリックし、compare:zzzからbase:devに対してpull requestを出します。
+githubサイトで「Compare & pull request」をクリックし、compare:zzzからbase:devに対してpull requestを出します。（デフォルトでbase:masterになっていることに注意してください。）
 
 ## ichimomo/frasyrをForkしてから手元のPCにcloneする方法
 ここではichimomo/frasyrを自分のgitアカウントにForkしてからcloneする方法について説明します（[概念](https://qiita.com/matsubox/items/09904e4c51e6bc267990)）。自分のgithubアカウントを所有していることが前提です。ichimomo/frasyrのgithubサイトの右上にあるForkをクリックします。すると、自分のgithubサイトにichimomo/frasyrがコピーされます。手元のPCにはForkされた自分のgithubをcloneしてファイルをコピーします。
@@ -58,12 +86,12 @@ git merge --ff upstream/dev
 
 git push origin dev
 
-とすると、【ユーザーアカウント】/frasyrにdevブランチが作られ、ファイルが送られます。以下のログが表示されるかを確認します。
+とすると、【ユーザーアカウント】/frasyrにdevブランチが作られ、ファイルが送られます。【ユーザーアカウント】/frasyrリポジトリがoriginという扱いになります。以下のログが表示されるかを確認します。
 
 To https://github.com/【ユーザーアカウント】/frasyr.git
 
 　　 xxxxxx..xxxxxy              dev -> dev
 
-zzzブランチで開発をすれば、[上記](https://github.com/fshin3/frasyr/wiki/frasyr-%E9%96%8B%E7%99%BA%E6%89%8B%E9%A0%86%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6#ichimomofrasyr%E3%82%92%E6%89%8B%E5%85%83%E3%81%AEpc%E3%81%ABclone%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95)の通りです。
+zzzブランチで開発をすれば、[上記](https://github.com/fshin3/frasyr/wiki/frasyr-%E9%96%8B%E7%99%BA%E6%89%8B%E9%A0%86%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6#ichimomofrasyr%E3%82%92%E6%89%8B%E5%85%83%E3%81%AEpc%E3%81%ABclone%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95)の通りです。ただし、pushする先はorigin、つまり【ユーザーアカウント】/frasyrリポジトリになります。
 
-自分のユーザアカウントのgithubサイトからPull requestをichimomo/frasyrに出します。ただし、デフォルトではichimomo/frasyrのmasterブランチにプルリクしてしまうので、request先にdevブランチを指定してください。
+開発結果を共有するためには、自分のユーザアカウントのgithubサイトからPull requestをichimomo/frasyrに出します。ただし、デフォルトではichimomo/frasyrのmasterブランチにプルリクしてしまうので、request先にdevブランチを指定してください。
