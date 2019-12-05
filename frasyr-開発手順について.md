@@ -29,10 +29,8 @@ git checkout zzz
 自分がどのブランチにいるのか確認してください。
 
 git branch
-* zzz
-  dev
 
-このうえで手元のPCでのエディター(Rstudio含)を使い開発を行います。開発に区切りがついたら、改定したファイル（たとえば、example.txt）をaddしてcommitします。
+アスタリスクのついているブランチがいま作業しているブランチになります。このうえで手元のPCでのエディター(Rstudio含)を使い開発を行います。開発に区切りがついたら、改定したファイル（たとえば、example.txt）をaddしてcommitします。
 
 git add example.txt
 
@@ -50,13 +48,17 @@ To https://github.com/ichimomo/frasyr.git
 
 「--set-upstream」のオプションは初回のみです。2回目以降はichimomo/frasyrリポジトリに新たな変更がある場合、手元のファイルに統合する必要があります。そのためにfetchします。
 
-git fetch origin
+git fetch origin dev
 
-手元にデータを引っ張ってきたので、リモートにあった最新版の開発経過を取り込みます。
+手元にデータを引っ張ってきたので、リモートにあった最新版の開発経過を取り込みます。ここでdevを省略してgit fetch originのみとすると、ichimomo/frasyrリポジトリにある全てのブランチを引っ張ってきます。
 
 git merge origin/dev
 
-この状態でコンフリクトなどがないか確認し、開発を進めます。zzzブランチで開発をすれば、すでにzzzブランチはichimomo/frasyrリポジトリに存在するので
+この状態でコンフリクトなどがないか確認し、開発を進めます。しかしデータを置き換えたのはdevブランチです。zzzブランチは前回自分でpushした物が残っていて、最新状態ではりません。そこで、zzzブランチで作業中であることを確認して
+
+git rebase origin/dev
+
+としてdevを置き換えます。zzzブランチで開発をすれば、すでにzzzブランチはichimomo/frasyrリポジトリに存在するので
 
 git push origin
 
